@@ -8,17 +8,25 @@ require_once 'core/Database.php';
 require_once 'core/Controller.php';
 
 $page = $_GET['page'] ?? 'products';
+$action = $_GET['action'] ?? 'index';
 
 switch ($page) {
     case 'cart':
         require_once 'controllers/CartController.php';
         $controller = new CartController();
+        $allowedActions = ['index', 'checkout'];
         break;
     case 'products':
     default:
         require_once 'controllers/ProductController.php';
         $controller = new ProductController();
+        $allowedActions = ['index'];
         break;
 }
 
-$controller->index();
+//Only run methods on the allowed list
+if (!in_array($action, $allowedActions)) {
+    $action = 'index';
+}
+
+$controller->$action();

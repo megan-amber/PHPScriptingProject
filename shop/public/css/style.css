@@ -2,3 +2,10 @@ body { font-family: Arial, sans-serif; margin: 0; }
 header, footer { background: #213826; color: #fff; padding: 1rem; }
 nav a { color: #fff; margin-right: 1rem; }
 main { padding: 1rem; }
+.product-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+.product-card { border: 1px solid #ccc; border-radius: 6px; padding: 1rem; width: 220px; }
+.product-id { color: #666; font-size: 0.85rem; margin: 0; }
+.price { font-weight: bold; }
+table { border-collapse: collapse; margin-bottom: 1rem; }
+th, td { border: 1px solid #ccc; padding: 0.4rem 0.8rem; text-align: left; }
+.totals td:last-child {text-align: right; }
