@@ -50,14 +50,42 @@ class CartController extends Controller
         ];
     }
 
-    public function index(): void
+    public function index()
     {
+        // Handle the quantity buttons (each row submits a form with POST)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $productModel = $this->model('Product');
+            $cartModel    = $this->model('Cart');
+
+            $productID = isset($_POST['product_id']) ? $_POST['product_id'] : '';
+            $action    = isset($_POST['action']) ? $_POST['action'] : '';
+
+            // Only act on products that really exist in the database
+            if ($productModel->getById($productID) !== false) {
+                switch ($action) {
+                    case 'increase':
+                        $cartModel->increase($productID);
+                        break;
+                    case 'decrease':
+                        $cartModel->decrease($productID);
+                        break;
+                    case 'remove':
+                        $cartModel->remove($productID);
+                        break;
+                }
+            }
+
+            // Redirect so refreshing the page doesn't resubmit the form
+            header('Location: index.php?page=cart');
+            exit;
+        }
+
         $summary = $this->buildSummary();
 
         $this->view('cart/index', [
-            'title' => 'Shopping Cart',
-            'items' => $summary['items'],
-            'totals' => $summary['totals']
+            'title'  => 'Shopping Cart',
+            'items'  => $summary['items'],
+            'totals' => $summary['totals'],
         ]);
     }
 

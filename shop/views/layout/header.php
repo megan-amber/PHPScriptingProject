@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <h1>My Shop</h1>
+        <h1>Megan's Beauty Shop</h1>
         <nav>
             <a href="index.php?page=products">Products</a>
             <a href="index.php?page=cart">Cart</a>

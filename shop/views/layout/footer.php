@@ -1,6 +1,6 @@
     </main>
     <footer>
-        <p>&copy; <?= date('Y') ?> My Shop</p>
+        <p>&copy; <?= date('Y') ?> Megan's Beauty Shop</p>
     </footer>
 </body>
 </html>
