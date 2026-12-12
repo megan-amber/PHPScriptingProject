@@ -36,5 +36,3 @@ A full-stack web application in the MVC framework that showcases products from a
 
 [Megan's Beauty Shop Repository](https://github.com/megan-amber/PHPScriptingProject)
 
-## License
-This project is licensed under the GNU License - see the [LICENSE](LICENSE) file for details.
